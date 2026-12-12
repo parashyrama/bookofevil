@@ -2,11 +2,11 @@
 
 ## Project Structure
 
-This repository currently has no tracked project files or established source layout. As the project grows, keep application code, tests, and static assets in clearly named directories such as `src/`, `tests/`, and `assets/`. Keep configuration and documentation at the repository root or in a dedicated `docs/` directory. Update this guide when the actual layout is established.
+The static reader lives in index.html. The public Markdown manuscript, access.css, access.js and demo-api.js sit at the root. Keep unpublished material in the ignored _private folder, outside any deployed files.
 
 ## Build, Test, and Development
 
-No build system, runtime, or test framework is configured yet, so there are no repository-specific commands to run. When adding one, document the canonical setup, local run, and test commands here and in the project README. Prefer reproducible, non-interactive commands that work from the repository root.
+Open index.html directly. Follow DEVELOPMENT.md for the payment simulation checks. When adding one, document the canonical setup, local run, and test commands here and in the project README. Prefer reproducible, non-interactive commands that work from the repository root.
 
 ## Coding Style and Naming
 

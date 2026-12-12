@@ -14,8 +14,10 @@
 5. [Chapter 4: Secure Private Communication](#chapter-4-public-chat-platforms-and-secure-private-communication)
 6. [Chapter 5: PGP Encryption and Secure Authentication](#chapter-5-pgp-encryption-and-secure-authentication)
 7. [Chapter 6: BasicSwap on Native Windows](#chapter-6-installing-basicswap-dex-natively-on-windows)
-8. [A Personal Security Routine](#a-personal-security-routine)
-9. [Glossary](#glossary)
+8. [Chapter 7: Using BasicSwap for Wallets and Atomic Swaps](#chapter-7-using-basicswap-for-wallets-and-atomic-swaps)
+9. [Chapter 8: Apocalyptic AI](#chapter-8-apocalyptic-ai)
+10. [A Personal Security Routine](#a-personal-security-routine)
+11. [Glossary](#glossary)
 
 ## Introduction
 
@@ -403,6 +405,144 @@ Do not interpret an interface launch, wallet initialization, or RPC response as 
 ### 6.12 Conclusion
 
 This experiment documented a reported BasicSwap 0.19.5 installation on Windows 10 without Linux, WSL, or Docker, using Python, Git, and Microsoft C++ Build Tools. Native Windows operation was discouraged by the developers, the signal workaround was local, and real trading functionality was not verified. Treat this as a historical setup report and consult current official documentation before making changes to a system or wallet.
+
+## Chapter 7: Using BasicSwap for Wallets and Atomic Swaps
+
+### 7.1 Introduction
+
+BasicSwap DEX is designed to let users exchange supported cryptocurrencies directly through atomic swaps, without depositing assets into a centralized exchange. It runs on the user's computer and provides a local interface for wallets, offers, and peer-to-peer transactions. Users should still verify wallet security, software authenticity, trade terms, and counterparty risk. Decentralization does not guarantee anonymity or prevent loss.
+
+This chapter records a practical Litecoin wallet experiment. Its amounts, offers, fees, and interface labels are historical observations from that experiment, not current prices or recommendations. Chapter 6 documents the Windows installation context. A complete LTC-to-XMR atomic swap was not tested.
+
+### 7.2 Accessing BasicSwap
+
+With BasicSwap running, open a browser at `http://127.0.0.1:12700`. This loopback address points to an application on the same computer. The interface in the experiment showed an order book, Smart Buy, wallets, offer creation and management, bid requests, active swaps, and network settings. Features can differ by release.
+
+### 7.3 Understanding the communication network
+
+BasicSwap uses messaging networks to distribute offers and coordinate exchanges. Nostr was available as a network option in the experiment. To enable it, the experiment opened Settings, selected Networks, chose **Add Nostr**, applied the change, restarted BasicSwap, and checked that the network showed **Active**.
+
+A received-message counter indicates network messages, not necessarily the number of available offers. Direct connections to Nostr relays may expose a user's IP address to relay operators. BasicSwap's Tor option may reduce some network-level exposure, but does not guarantee anonymity. Verify current network options and privacy behavior in the official documentation.
+
+### 7.4 Understanding wallet synchronization
+
+The experiment used these wallet configurations:
+
+| Cryptocurrency | Configuration used |
+| --- | --- |
+| Litecoin (LTC) | Light wallet using Electrum |
+| Monero (XMR) | Full node |
+| Particl (PART) | Full node |
+
+A light wallet relies on an external server and avoids downloading the full blockchain. This introduces server availability and privacy trade-offs. A full node downloads and verifies blockchain data, requiring more storage and synchronization time. Check that the relevant wallet is synchronized before starting a transaction. The experiment reported Monero synchronization but did not verify complete network synchronization overall.
+
+### 7.5 Testing a cryptocurrency deposit
+
+Before transferring a substantial amount, a small test transaction can confirm that a receiving wallet accepts funds. In the experiment, 20 USDT was converted to Litecoin on Binance, producing approximately 0.56464687 LTC. A 0.002 LTC withdrawal, with a 0.0001 LTC fee, sent 0.0019 LTC to the local BasicSwap wallet. The incoming funds appeared as pending before confirmation and then became available.
+
+The deposit procedure was:
+
+1. Open the Litecoin wallet in BasicSwap and locate its deposit section.
+2. Copy the displayed Litecoin address.
+3. In the sending wallet, select Litecoin and the native LTC network.
+4. Verify the full destination address against the BasicSwap screen.
+5. Enter a small test amount and review the fee and network.
+6. Confirm the transfer and wait for blockchain confirmation.
+7. Check the receiving wallet's status before sending any additional funds.
+
+Always verify the asset and network on both sides. A small test reduces some address and network mistakes, but cannot guarantee future transfers or service crediting.
+
+### 7.6 Testing a withdrawal from BasicSwap
+
+Receiving funds does not prove that a wallet can send them. The experiment tested a return withdrawal to a Binance Litecoin deposit address and enabled **Subtract Fee**. The BasicSwap wallet showed 0.00190000 LTC before withdrawal. The recorded fee was 0.00000250 LTC, and Binance detected a 0.00189750 LTC deposit for processing.
+
+The outgoing transaction produced a transaction ID (TxID), which can be used to inspect a transaction on the relevant blockchain. The experiment's record says the Binance deposit was detected and processing. It does not establish that the exchange completed final crediting.
+
+### 7.7 Understanding transaction fees
+
+Recorded amounts from this particular experiment:
+
+| Description | Amount |
+| --- | ---: |
+| Initial test amount | 0.00200000 LTC |
+| Binance withdrawal fee | 0.00010000 LTC |
+| Received by BasicSwap | 0.00190000 LTC |
+| BasicSwap withdrawal fee | 0.00000250 LTC |
+| Return deposit detected by Binance | 0.00189750 LTC |
+| **Recorded transaction fees** | **0.00010250 LTC** |
+
+Fees vary with network conditions, transaction size, and service policies. This historical comparison does not predict current costs and excludes any costs not listed in the experiment.
+
+### 7.8 Understanding blockchain confirmations
+
+A transaction is created and broadcast, may appear as pending, and can later be included in a block. Each additional block adds a confirmation. A receiving service credits a deposit according to its own confirmation and risk requirements. Litecoin blocks are produced about every 2.5 minutes on average, but actual times vary. A pending wallet entry or a TxID is not the same as final credit by a receiving service.
+
+### 7.9 Understanding the decentralized order book
+
+Four offers appeared during the experiment:
+
+| You send | You receive |
+| ---: | ---: |
+| 55.6097 LTC | 6 XMR |
+| 27.8049 LTC | 3 XMR |
+| 13.9024 LTC | 1.5 XMR |
+| 0.5612 XMR | 5 LTC |
+
+This small sample illustrates that a decentralized order book may have limited liquidity. Offers can set minimum amounts. The third offer required at least 0.75 XMR, above the experiment's available budget. Offer listings can become stale, disappear, or have terms that no longer fit a user's needs. Recheck the complete terms before accepting.
+
+### 7.10 Creating a custom trading offer
+
+When existing offers do not fit, BasicSwap allows a user to create an offer. In the experiment, the flow used **Create Single Offer** and had Trade, Terms, and Review stages. Review the currency pair, amounts, exchange rate, expiry, and all conditions before publishing. Publishing does not guarantee a counterparty will accept.
+
+An educational LTC-to-XMR example used the historical rate displayed at the time:
+
+- You send: LTC
+- You receive: 0.055886900818 XMR per LTC (shown rate)
+- Swap and network fees: excluded
+
+This is a historical example, not a live rate, quote, or financial recommendation. Check units carefully and account for fees before deciding whether an offer is acceptable.
+
+### 7.11 Understanding atomic swaps
+
+An atomic swap uses cryptographic protocols and blockchain conditions to exchange assets across supported networks without a centralized custodian. The protocol is designed so that an exchange completes under agreed conditions or participants can use recovery paths after specified time locks. Swaps are not necessarily instant. Confirmations, network delays, software behavior, and time-locks affect completion. Understand recovery steps before committing funds.
+
+### 7.12 Common errors and troubleshooting
+
+#### Prevented double submit for form wallet
+
+This message may appear after refreshing a wallet page following a withdrawal submission. It is intended to prevent duplicate form submission. Reopen the wallet page directly and check transaction history before taking any further action. Do not submit the withdrawal again until you know whether the first request was accepted.
+
+#### Updating — Please wait
+
+This can mean BasicSwap is refreshing wallet information. It does not by itself prove that initial blockchain synchronization is still running.
+
+#### Incorrect transaction date — January 1, 1970
+
+An unconfirmed transaction may temporarily show this date if a valid blockchain timestamp is not available or has not been processed correctly. Check transaction status and confirmation data before drawing conclusions.
+
+#### SSL certificate verification failure
+
+An external price-data request may fail certificate verification. This can affect displayed market prices without necessarily preventing blockchain transactions. Do not disable certificate verification as a workaround. Check the application update and certificate configuration through official support resources.
+
+### 7.13 Privacy and security considerations
+
+BasicSwap can reduce reliance on centralized exchanges, but it does not guarantee anonymity. Litecoin transactions are publicly visible. Centralized exchanges keep records, and external wallet servers and messaging relays may observe network metadata. Securely back up wallet keys and recovery phrases, and never share them. Follow applicable cryptocurrency laws and regulations.
+
+### 7.14 Practical experiment results
+
+The experiment reported that the BasicSwap local server ran, Nostr messaging was active, offers were discovered, the Litecoin wallet synchronized, a Litecoin deposit was confirmed in BasicSwap, and a Litecoin withdrawal was broadcast. Binance detected the return deposit and showed it as processing. The experiment also reported Monero blockchain synchronization, while complete network synchronization was not verified.
+
+An LTC-to-XMR atomic swap was **not tested**. Offer discovery and wallet transfers do not prove atomic-swap functionality. A complete swap and its recovery path remain separate tests.
+
+### 7.15 Conclusion
+
+The experiment demonstrated that the local BasicSwap wallet received, held, and sent Litecoin, and that an activated messaging network discovered offers. The return deposit had only been detected and was still processing in the recorded result. The next unverified stage is a complete Litecoin-to-Monero atomic swap, including its transaction lifecycle, costs, confirmation requirements, and recovery mechanisms.
+
+## Chapter 8: Apocalyptic AI
+
+What happens to your research when the network goes dark? Meet Nandi, a vision for personal AI that keeps knowledge within reach, even offline.
+
+[Preview the book unlock demo](index.html#nandi)
 
 ## A Personal Security Routine
 
