@@ -68,23 +68,27 @@ button:hover { border-color: currentColor; }
 }
 #gate { display: flex; gap: 20px; }
 #gate > div { min-width: 0; }
-.receiving { margin-bottom: 20px; border-block: 1px solid var(--line); }
-.receiving summary { color: var(--accent); padding: 14px 0; font-size: 16px; font-weight: 600; }
-.receiving img { display: block; width: min(100%, 294px); height: auto; margin: 16px auto; }
+.field button { flex: 0 0 auto; min-width: 72px; white-space: nowrap; overflow-wrap: normal; }
+.field :is(input, textarea) { flex: 1 1 0; min-width: 0; }
+#qrTitle { margin: 0 30px 12px 0; font-size: 30px; }
+.receiving p { color: var(--accent); font-weight: 600; }
+.receiving img { display: block; width: min(100%, 245px); height: auto; margin: 12px auto; }
 .receiving label, #copyFeedback { font-size: 14px; }
-#bookAddress {
-  display: block;
-  width: 100%;
-  padding: 12px;
-  margin: 6px 0 12px;
-  font: 16px/1.5 monospace;
-  color: var(--ink);
-  background: var(--paper);
-  border: 1px solid var(--line);
-  overflow-wrap: anywhere;
-  resize: vertical;
+#bookAddress { display: block; margin: 6px 0 12px; height: 8em; font: 16px/1.4 monospace; }
+#copyBook { background: #23483e; color: white; width: 100%; }
+#startDemo { width: 100%; margin-top: 10px; }
+@media (min-width: 581px) {
+  #receiving[open] { display: grid; grid-template-columns: 44% minmax(0,1fr); column-gap: 16px; }
+  #qrTitle, .receiving p, #startDemo { grid-column: 1 / -1; }
+  .receiving img { grid-column: 1; grid-row: 3 / 7; align-self: center; }
+  .receiving :is(label,textarea,#copyBook,#copyFeedback) { grid-column: 2; }
+  #bookAddress { height: 10em; }
 }
-.receiving button { margin-bottom: 16px; }
+@media (max-width: 380px) {
+  #bookAddress { height: 10em; }
+  .field { flex-direction: column; align-items: stretch; }
+  .field :is(input, textarea) { flex: auto; }
+}
 .seal { display: grid; place-items: center; width: 54px; height: 54px; flex: none; border: 1px solid; border-radius: 50%; color: var(--accent); }
 .lock { font-size: 24px; margin-left: 0; }
 #gate h3 { margin: 0 0 6px; font-size: 29px; }
@@ -109,7 +113,7 @@ dialog {
 dialog[open] { animation: arrive .22s ease-out; }
 dialog::backdrop { background: #081b19ad; backdrop-filter: blur(5px); }
 @keyframes arrive { from { opacity: 0; transform: translateY(10px); } }
-#closeAccess { position: absolute; right: 10px; top: 10px; border: none; font-size: 22px; }
+#closeQr, #closeAccess { position: absolute; right: 10px; top: 10px; border: none; font-size: 22px; }
 .demo { color: var(--accent); text-transform: uppercase; letter-spacing: .09em; font-size: 11px; font-weight: 700; margin-right: 32px; }
 #heading { margin: 12px 0 6px; font-size: clamp(29px,5vw,38px); outline: none; }
 .book { margin: 0 0 20px; }

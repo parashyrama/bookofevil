@@ -27,8 +27,9 @@
     nav.classList.toggle('locked', !open);
     nav.setAttribute('aria-label', nav.textContent + (open ? tr(', demo unlocked', ', নমুনা খোলা') : tr(', locked', ', লক করা')));
     byId('offer').textContent = api.price + ' XMR · ' + tr('One-time access · Monero · Demo only', 'একবারের মূল্য · Monero · শুধু নমুনা');
-    byId('buy').textContent = invoice?.key ? tr('Restore access', 'প্রবেশাধিকার ফিরিয়ে নিন') : invoice
-      ? tr('Resume invoice', 'ইনভয়েস দেখুন') : tr('Unlock Complete Book', 'সম্পূর্ণ বই খুলুন');
+    byId('buy').textContent = tr('Unlock Complete Book', 'সম্পূর্ণ বই খুলুন');
+    byId('startDemo').textContent = invoice?.key ? tr('Restore demo access', 'নমুনা আবার খুলুন')
+      : invoice ? tr('Resume simulation', 'সিমুলেশন চালিয়ে যান') : tr('Try unlock simulation', 'সিমুলেশন দেখুন');
     document.querySelectorAll('[data-return]').forEach(button => {
       button.textContent = open ? tr('Open My Book', 'আমার বই খুলুন') : tr('Already Purchased?', 'আগেই কিনেছেন?');
     });
@@ -222,7 +223,17 @@
     };
   }
   byId('saveAgain').onclick = ownership;
-  byId('buy').onclick = checkout;
+  const receiving = byId('receiving');
+  byId('buy').onclick = () => {
+    byId('copyFeedback').textContent = '';
+    receiving.showModal();
+    receiving.scrollTop = 0;
+  };
+  byId('closeQr').onclick = () => receiving.close();
+  byId('startDemo').onclick = () => {
+    receiving.close();
+    checkout();
+  };
   byId('copyBook').onclick = () => copy('bookAddress', byId('copyFeedback'));
   document.querySelectorAll('[data-return]').forEach(button => {
     button.onclick = () => api.active() ? openBook() : restore();

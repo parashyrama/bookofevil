@@ -158,9 +158,9 @@
       a { color: inherit; }
     }
   </style>
-  <link rel="stylesheet" href="access.css">
+  <link rel="stylesheet" href="access.css?v=2">
   <script defer src="demo-api.js"></script>
-  <script defer src="access.js"></script>
+  <script defer src="access.js?v=2"></script>
 </head>
 <body>
   <div class="progress-track" aria-hidden="true"><div class="progress-value" id="progress"></div></div>
@@ -486,15 +486,6 @@ basicswap-prepare --help</code></pre>
           <div>
             <h3 data-i18n="editionFull">Complete edition</h3>
             <p id="offer"></p>
-            <details class="receiving">
-              <summary data-i18n="showXmr">View real Monero address &amp; QR</summary>
-              <p data-i18n="xmrWarning">This address receives real XMR. Automatic unlocking is unavailable. Please wait before paying for Chapter 8.</p>
-              <img src="book-xmr.png" width="294" height="294" alt="Monero QR" loading="lazy">
-              <label for="bookAddress" data-i18n="xmrLabel">Book of Privacy · Monero mainnet</label>
-              <textarea id="bookAddress" readonly rows="5" spellcheck="false" dir="ltr">8B2qjWAanoGXoLjF8RQ1k57iEAEt1Je9qN5gnxT13AUL4ojqNY5dSzvTnbzzZWJWQCczGrU6PTHGofEpeXYDBsBs8LYDW2Z</textarea>
-              <button id="copyBook" data-i18n="copyBook">Copy XMR address</button>
-              <span id="copyFeedback" role="status"></span>
-            </details>
             <div class="actions">
               <button class="primary" id="buy">Unlock Complete Book</button>
               <button data-return>Already Purchased?</button>
@@ -534,6 +525,17 @@ basicswap-prepare --help</code></pre>
     </article>
   </main>
   <footer data-i18n="footer">Private Communication and Digital Asset Security · Draft edition 1.0</footer>
+  <dialog id="receiving" class="receiving" aria-labelledby="qrTitle">
+    <button id="closeQr" aria-label="Close">×</button>
+    <h2 id="qrTitle" data-i18n="showXmr">Monero address &amp; QR</h2>
+    <p data-i18n="xmrWarning">This address receives real XMR. Automatic unlocking is unavailable. Please wait before paying for Chapter 8.</p>
+    <img src="book-xmr.png" width="294" height="294" alt="Monero QR">
+    <label for="bookAddress" data-i18n="xmrLabel">Book of Privacy · Monero mainnet</label>
+    <textarea id="bookAddress" readonly rows="6" spellcheck="false" dir="ltr">8B2qjWAanoGXoLjF8RQ1k57iEAEt1Je9qN5gnxT13AUL4ojqNY5dSzvTnbzzZWJWQCczGrU6PTHGofEpeXYDBsBs8LYDW2Z</textarea>
+    <button id="copyBook" data-i18n="copyBook">Copy XMR address</button>
+    <span id="copyFeedback" role="status"></span>
+    <button id="startDemo">Try unlock simulation</button>
+  </dialog>
   <dialog id="access" aria-labelledby="heading" lang="en">
     <button id="closeAccess" aria-label="Close">×</button>
     <div class="demo">Simulation only · Never send funds</div>
