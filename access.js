@@ -7,6 +7,55 @@
   const bn = () => document.documentElement.lang === 'bn';
   const tr = (english, bangla) => bn() ? bangla : english;
   const api = demoApi;
+  const referenceRate = 334.37 / 0.9996;
+  let quote;
+  let lastAttempt = 0;
+  let gateVisible = false;
+
+  function renderPrices() {
+    const recent = quote && Date.now() - quote.time < 600000;
+    const rate = recent ? quote.rate : referenceRate;
+    const timestamp = recent
+      ? new Date(quote.time).toLocaleString(bn() ? 'bn-BD' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' })
+      : tr('Example · 12 Dec 2026 · offline reference', 'উদাহরণ · ১২ ডিসেম্বর ২০২৬ · অফলাইন তথ্য');
+    document.querySelectorAll('.quote').forEach(box => {
+      const amount = box.dataset.amount || api.price;
+      const source = document.createElement('small');
+      const link = document.createElement('a');
+      link.href = 'https://www.coingecko.com/en/coins/monero';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'CoinGecko';
+      source.append(link, ' · ', timestamp);
+      box.replaceChildren(amount + ' XMR ≈ ' + (Number(amount) * rate).toFixed(2) + ' USDT', source);
+    });
+  }
+
+  async function refreshPrices() {
+    renderPrices();
+    if (document.hidden || Date.now() - lastAttempt < 60000) return;
+    lastAttempt = Date.now();
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    try {
+      const response = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=monero,tether&vs_currencies=usd&include_last_updated_at=true', {
+        credentials: 'omit', referrerPolicy: 'no-referrer', signal: controller.signal
+      });
+      if (!response.ok) return;
+      const { monero, tether } = await response.json();
+      for (const coin of [monero, tether]) {
+        if (!Number.isFinite(coin?.usd) || coin.usd <= 0 || !Number.isFinite(coin.last_updated_at)) return;
+        const age = Date.now() - coin.last_updated_at * 1000;
+        if (age < -60000 || age >= 600000) return;
+      }
+      quote = { rate: monero.usd / tether.usd, time: Math.min(monero.last_updated_at, tether.last_updated_at) * 1000 };
+      renderPrices();
+    } catch {
+      // The dated example remains available offline.
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
   const theme = byId('theme');
   function setTheme(dark) {
     document.documentElement.classList.toggle('dark', dark);
@@ -26,7 +75,8 @@
     byId('endDemo').textContent = tr('End demo session', 'নমুনা সেশন শেষ করুন');
     nav.classList.toggle('locked', !open);
     nav.setAttribute('aria-label', nav.textContent + (open ? tr(', demo unlocked', ', নমুনা খোলা') : tr(', locked', ', লক করা')));
-    byId('offer').textContent = api.price + ' XMR · ' + tr('One-time access · Monero · Demo only', 'একবারের মূল্য · Monero · শুধু নমুনা');
+    renderPrices();
+    byId('offer').textContent = tr('One-time access · XMR only · Demo', 'একবারের মূল্য · শুধু XMR · নমুনা');
     byId('buy').textContent = tr('Unlock Complete Book', 'সম্পূর্ণ বই খুলুন');
     byId('startDemo').textContent = invoice?.key ? tr('Restore demo access', 'নমুনা আবার খুলুন')
       : invoice ? tr('Resume simulation', 'সিমুলেশন চালিয়ে যান') : tr('Try unlock simulation', 'সিমুলেশন দেখুন');
@@ -130,6 +180,7 @@
         <div class="details">
           <div class="ref">Invoice <span id="reference"></span></div>
           ${copyField('amount', 'One-time amount · XMR', 'Copy amount')}
+          <div class="quote"></div>
           ${copyField('address', 'Mock receiving address', 'Copy payment address')}
         </div>
       </div>
@@ -146,6 +197,8 @@
           `<button data-issue="${id}">${label}</button>`).join('')}</div></details>`}`);
     byId('reference').textContent = invoice.id;
     byId('amount').value = invoice.amount;
+    panel.querySelector('.quote').dataset.amount = invoice.amount;
+    refreshPrices();
     byId('address').value = invoice.address;
     byId('storage').textContent = invoice.saved
       ? 'This demo invoice is saved in this browser.' : 'Storage unavailable. Keep this tab open to resume.';
@@ -224,7 +277,19 @@
   }
   byId('saveAgain').onclick = ownership;
   const receiving = byId('receiving');
+  const observePrices = () => {
+    if (gateVisible || receiving.open || modal.querySelector('.quote')) refreshPrices();
+  };
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      gateVisible = entry.isIntersecting;
+      observePrices();
+    }).observe(byId('gate'));
+  }
+  document.addEventListener('visibilitychange', observePrices);
+  setInterval(observePrices, 60000);
   byId('buy').onclick = () => {
+    refreshPrices();
     byId('copyFeedback').textContent = '';
     receiving.showModal();
     receiving.scrollTop = 0;

@@ -158,9 +158,9 @@
       a { color: inherit; }
     }
   </style>
-  <link rel="stylesheet" href="access.css?v=2">
+  <link rel="stylesheet" href="access.css?v=3">
   <script defer src="demo-api.js"></script>
-  <script defer src="access.js?v=2"></script>
+  <script defer src="access.js?v=3"></script>
 </head>
 <body>
   <div class="progress-track" aria-hidden="true"><div class="progress-value" id="progress"></div></div>
@@ -485,6 +485,7 @@ basicswap-prepare --help</code></pre>
           <div class="seal" aria-hidden="true"><i class="lock"></i></div>
           <div>
             <h3 data-i18n="editionFull">Complete edition</h3>
+            <div class="quote"></div>
             <p id="offer"></p>
             <div class="actions">
               <button class="primary" id="buy">Unlock Complete Book</button>
@@ -528,6 +529,7 @@ basicswap-prepare --help</code></pre>
   <dialog id="receiving" class="receiving" aria-labelledby="qrTitle">
     <button id="closeQr" aria-label="Close">×</button>
     <h2 id="qrTitle" data-i18n="showXmr">Monero address &amp; QR</h2>
+    <div class="quote"></div>
     <p data-i18n="xmrWarning">This address receives real XMR. Automatic unlocking is unavailable. Please wait before paying for Chapter 8.</p>
     <img src="book-xmr.png" width="294" height="294" alt="Monero QR">
     <label for="bookAddress" data-i18n="xmrLabel">Book of Privacy · Monero mainnet</label>
