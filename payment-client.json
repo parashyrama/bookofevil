@@ -1,0 +1,13 @@
+{
+  "page": "index.html",
+  "assets": [
+    "access.css",
+    "prices.js",
+    "checkout.js"
+  ],
+  "endpoint": "/api/books/privacy/chapters/8",
+  "protected": {
+    "en": "_private/chapter-8-en.html",
+    "bn": "_private/chapter-8-bn.html"
+  }
+}
