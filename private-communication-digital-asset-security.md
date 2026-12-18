@@ -9,16 +9,17 @@
 
 1. [Introduction](#introduction)
 2. [Anonymity and Secure Pseudonymity](#anonymity-and-secure-pseudonymity)
-3. [Chapter 1: Tor Browser](#chapter-1-tor-browser-the-gateway-to-private-internet-access)
-4. [Chapter 2: Onion Domains](#chapter-2-onion-domains-understanding-private-websites-and-services)
-5. [Chapter 3: Monero and Private Cryptocurrency](#chapter-3-private-cryptocurrency-monero-and-confidential-digital-transactions)
-6. [Chapter 4: Secure Private Communication](#chapter-4-public-chat-platforms-and-secure-private-communication)
-7. [Chapter 5: PGP Encryption and Secure Authentication](#chapter-5-pgp-encryption-and-secure-authentication)
-8. [Chapter 6: BasicSwap on Native Windows](#chapter-6-installing-basicswap-dex-natively-on-windows)
-9. [Chapter 7: Using BasicSwap for Wallets and Atomic Swaps](#chapter-7-using-basicswap-for-wallets-and-atomic-swaps)
-10. [Chapter 8: Apocalyptic AI](#chapter-8-apocalyptic-ai)
-11. [A Personal Security Routine](#a-personal-security-routine)
-12. [Glossary](#glossary)
+3. [Public Visibility and Hidden Identity](#public-visibility-and-hidden-identity)
+4. [Chapter 1: Tor Browser](#chapter-1-tor-browser-the-gateway-to-private-internet-access)
+5. [Chapter 2: Onion Domains](#chapter-2-onion-domains-understanding-private-websites-and-services)
+6. [Chapter 3: Monero and Private Cryptocurrency](#chapter-3-private-cryptocurrency-monero-and-confidential-digital-transactions)
+7. [Chapter 4: Secure Private Communication](#chapter-4-public-chat-platforms-and-secure-private-communication)
+8. [Chapter 5: PGP Encryption and Secure Authentication](#chapter-5-pgp-encryption-and-secure-authentication)
+9. [Chapter 6: BasicSwap on Native Windows](#chapter-6-installing-basicswap-dex-natively-on-windows)
+10. [Chapter 7: Using BasicSwap for Wallets and Atomic Swaps](#chapter-7-using-basicswap-for-wallets-and-atomic-swaps)
+11. [Chapter 8: Apocalyptic AI](#chapter-8-apocalyptic-ai)
+12. [A Personal Security Routine](#a-personal-security-routine)
+13. [Glossary](#glossary)
 
 ## Introduction
 
@@ -38,13 +39,31 @@ Then consider your device and accounts. Keep your operating system and apps upda
 
 Anonymity keeps others from knowing who you are. But if you offer to help someone today, how can they reach you tomorrow? Secure pseudonymity means using a consistent name that people can recognize while keeping it separate from your real identity.
 
-Our community will use [Binance](https://www.binance.com/register?ref=35023868) where legally available. Complete the required identity checks and choose a display name you haven’t used on personal accounts. In Binance Chat, find your Chat ID under Profile. Share it with members you want to hear from, or tap **+** to invite someone using their Chat ID.
+Our community will use <a href="https://www.binance.com/register?ref=35023868" target="_blank" rel="noopener noreferrer">Binance</a> where legally available. Complete the required identity checks and choose a display name you haven’t used on personal accounts. In Binance Chat, find your Chat ID under Profile. Share it with members you want to hear from, or tap **+** to invite someone using their Chat ID.
 
 **My Binance Chat name: GoddesKubera**
 
 Try it yourself. You know me here as GoddesKubera. This book gives you a way to reach me without giving you my real name or phone number. If you find my profile on Binance, what can you tell about me? If you spot a clue that could link my pseudonym to my real identity, tell me privately in Binance Chat how you noticed it. Leave out personal details so we can discuss the risk without exposing anyone.
 
 Binance knows your verified identity, and some transactions may reveal your legal name. Let trust grow as people keep their promises over time. A single payment proves little.
+
+## Public Visibility and Hidden Identity
+
+You might recognize a page by its writing before you see its name. You could follow it for years and still have no idea who runs it.
+
+### Who is behind the page?
+
+Visit <a href="https://www.facebook.com/profile.php?id=61597719991330" target="_blank" rel="noopener noreferrer"><strong>Bhumi Konna Srabonti</strong></a> on Facebook. Read the public About section and posts published by the page itself.
+
+1. Has anyone publicly identified themselves as the owner? A signature on a post may tell you who wrote it. Does it also establish ownership?
+2. Which statement supports your answer? Explain what it tells you and what remains uncertain.
+3. Does the owner appear anonymous, pseudonymous or openly identified? If the evidence is insufficient, say so.
+
+### Share your findings
+
+Send me your conclusion privately on Binance Chat. Include a link to the public statement if you found one and explain how you assessed it. Leave out personal details and guesses. In class, we’ll compare how we weighed the evidence.
+
+**Thousands of people can recognize your work without knowing your real name.**
 
 ## Chapter 1: Tor Browser: The Gateway to Private Internet Access
 
