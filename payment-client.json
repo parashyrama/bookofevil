@@ -1,6 +1,10 @@
 {
   "page": "index.html",
   "assets": [
+    "cover-bn.jpg",
+    "cover-en.jpg",
+    "book-of-evil-bn.pdf",
+    "book-of-evil-en.pdf",
     "access.css",
     "prices.js",
     "checkout.js"

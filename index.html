@@ -144,7 +144,24 @@
       .reader table { font-size: 12px; }
       .reader th, .reader td { padding: 8px; }
     }
+    .cover { background: radial-gradient(ellipse at 25% 30%, #203f56, #09182c 73%); padding: 54px 6vw; }
+    .cover::after { display: none; }
+    .cover-inner { display: grid; grid-template-columns: 34% 1fr; gap: 7%; align-items: center; }
+    #jacket { display: block; width: 100%; height: auto; box-shadow: -6px 4px 0 #071323, 0 20px 40px #0007; }
+    .cover h1 { font-size: clamp(34px,4.3vw,62px); line-height: 1.23; }
+    .cover .eyebrow { color: #f6cf8e; }
+    #public-pdf { display: inline-block; margin-top: 24px; padding: 12px 20px; background: #ffdda1; color: #102139; border-radius: 5px; font: 600 16px/1.5 var(--sans); text-decoration: none; }
+    #public-pdf:hover { background: #fff0cc; }
+    @media (max-width: 720px) {
+      .cover-inner { grid-template-columns: 1fr; gap: 26px; text-align: center; }
+      #jacket { width: min(70vw,300px); margin: auto; }
+      .cover-meta { justify-content: center; }
+      .cover-rule { margin: 22px auto; }
+      .cover .subtitle { margin: 16px auto 0; font-size: 18px; }
+    }
     @media print {
+      .cover-inner { display: block; }
+      #public-pdf, #jacket { display: none; }
       body { background: #fff; color: #111; font-size: 11pt; }
       .progress-track, .masthead, .toc, footer { display: none; }
       .cover { padding: 40px 0; background: #fff; color: #111; border-bottom: 2px solid #23443b; }
@@ -186,11 +203,15 @@
 
   <section class="cover" id="top" aria-labelledby="book-title">
     <div class="cover-inner">
+      <img id="jacket" src="cover-bn.jpg" width="1024" height="1536" alt="Book of Evil — পরশুরাম">
+      <div>
       <p class="eyebrow" data-i18n="eyebrow">A practical handbook</p>
       <h1 id="book-title" data-i18n="title">Private Communication and Digital Asset Security</h1>
       <p class="subtitle" data-i18n="subtitle">A Practical Handbook for Students, Professionals, and Financial Clients</p>
       <div class="cover-rule"></div>
       <div class="cover-meta"><span data-i18n="edition">Draft edition 1.0</span><span data-i18n="audience">Beginner-friendly guide</span></div>
+      <a id="public-pdf" href="book-of-evil-bn.pdf" download data-i18n="downloadPublic">↓ Download free chapters (PDF)</a>
+      </div>
     </div>
   </section>
 
@@ -593,6 +614,7 @@ basicswap-prepare --help</code></pre>
       edition: "খসড়া সংস্করণ ১.০",
       audience: "নতুনদের জন্য সহজ নির্দেশিকা",
       tocTitle: "এই নির্দেশিকায়",
+      downloadPublic: "↓ বিনামূল্যের অধ্যায়গুলো ডাউনলোড করুন (PDF)",
       visibilityTitle: "জনসমক্ষে থেকেও পরিচয় গোপন রাখা",
       visibilityIntro: "পেজের নাম দেখার আগেই হয়তো লেখার ধরন দেখে সেটি চিনে ফেলেন। বছরের পর বছর পেজটি অনুসরণ করেও আপনি হয়তো জানেন না কে এটি চালান।",
       visibilityTask: "পেজটি কে চালান?",
@@ -891,6 +913,10 @@ basicswap-prepare --help</code></pre>
     const setLanguage = (language) => {
       const bengali = language === "bn";
       document.documentElement.lang = language;
+      const jacket = document.getElementById("jacket");
+      jacket.src = `cover-${language}.jpg`;
+      jacket.alt = bengali ? "Book of Evil — পরশুরাম" : "Book of Evil — Parashurama";
+      document.getElementById("public-pdf").href = `book-of-evil-${language}.pdf`;
       document.querySelectorAll("[data-i18n]").forEach((element) => {
         element.innerHTML = bengali ? bengaliText[element.dataset.i18n] : englishText.get(element);
       });
