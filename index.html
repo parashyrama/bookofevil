@@ -36,7 +36,14 @@
 
     .progress-track { position: fixed; inset: 0 0 auto; z-index: 5; height: 3px; background: transparent; }
     .progress-value { width: 0; height: 100%; background: var(--lime); }
+    .book-menu { position: relative; z-index: 4; }
+    #menu-toggle { display: grid; place-items: center; padding: 0; width: 44px; height: 44px; }
+    #menu-toggle[aria-expanded="true"] { background: var(--forest); }
+    #menu-links { position: absolute; top: calc(100% + 6px); left: 0; min-width: 9rem; background: var(--forest-dark); border: 1px solid #647a71; border-radius: 6px; box-shadow: 0 8px 20px #0003; }
+    #menu-links a { display: block; padding: 12px 16px; color: #fffefa; font: 600 15px var(--sans); text-decoration: none; }
+    #menu-links a:hover, #menu-links a:focus-visible { color: var(--lime); text-decoration: underline; }
     .masthead {
+      flex-wrap: wrap;
       min-height: 64px;
       display: flex;
       align-items: center;
@@ -192,6 +199,14 @@
     </a>
     <span class="top-note" data-i18n="topNote">Privacy · Communication · Digital assets</span>
     <div class="tools">
+      <nav class="book-menu" aria-label="Main">
+        <button id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-links">
+          <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+            <path d="M1 5h20 M1 11h20 M1 17h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div id="menu-links" hidden><a href="campaign.html">Campaign</a></div>
+      </nav>
       <button data-return>Already Purchased?</button>
       <button id="theme" aria-label="Dark mode" aria-pressed="false">☾</button>
     <div class="language-switch" role="group" aria-label="Language">
@@ -200,6 +215,27 @@
     </div>
     </div>
   </header>
+  <script>
+    const menuButton = document.getElementById('menu-toggle');
+    const menuLinks = document.getElementById('menu-links');
+    function setMenuOpen(open) {
+      menuButton.setAttribute('aria-expanded', String(open));
+      menuLinks.hidden = !open;
+    }
+    menuButton.addEventListener('click', () => setMenuOpen(menuLinks.hidden));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !menuLinks.hidden) {
+        setMenuOpen(false);
+        menuButton.focus();
+      }
+    });
+    document.addEventListener('click', event => {
+      if (!menuButton.contains(event.target)) setMenuOpen(false);
+    });
+    document.addEventListener('focusin', event => {
+      if (!event.target.closest('.book-menu')) setMenuOpen(false);
+    });
+  </script>
 
   <section class="cover" id="top" aria-labelledby="book-title">
     <div class="cover-inner">
