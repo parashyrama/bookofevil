@@ -1,5 +1,9 @@
 # Development Handoff
 
+## Book of Evil Telegram help
+
+The public reader includes a free Nandi introduction after Chapter 7. The separate help panel works without the payment service. Leave `telegramPrivateUrl` empty in `index.html` until the author verifies a private Telegram destination. Set it to the full HTTPS t.me link for the author's private chat or a Telegram Business chat link. Check from a second account on a phone that it opens a private conversation with the intended recipient, never a public channel or comments. Enable phone notifications for that inbox and test both reader languages with checkout stopped. Telegram still needs internet access. Messages do not start the server or unlock content.
+
 ## Current Work
 
 This workspace contains a Markdown manuscript and a standalone HTML reading page for *Private Communication and Digital Asset Security*.

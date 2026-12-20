@@ -266,6 +266,7 @@
         <li><a href="#pgp" data-i18n="navPgp">05 · PGP encryption</a></li>
         <li><a href="#basicswap" data-i18n="navBasicSwap">06 · BasicSwap on Windows</a></li>
         <li><a href="#basicswap-use" data-i18n="navBasicSwapUse">07 · BasicSwap wallets and swaps</a></li>
+        <li><a href="#offline-nandi" data-i18n="navOffline">Free · Meet Nandi</a></li>
         <li><a href="#nandi" data-i18n="navNandi">08 · Apocalyptic AI</a></li>
         <li><a href="#routine" data-i18n="navRoutine">Personal security routine</a></li>
         <li><a href="#glossary" data-i18n="navGlossary">Glossary</a></li>
@@ -563,6 +564,23 @@ basicswap-prepare --help</code></pre>
         <p data-i18n="bsUseConclusionP">The experiment demonstrated that the local BasicSwap wallet received, held, and sent Litecoin, and that an activated messaging network discovered offers. The return deposit had only been detected and was still processing in the recorded result. A complete Litecoin-to-Monero atomic swap, including its transaction lifecycle, costs, confirmation requirements, and recovery mechanisms, remains unverified.</p>
       </section>
 
+      <section class="chapter" id="offline-nandi">
+        <h2 data-i18n="offline0">Nandi when the internet goes dark</h2>
+        <p data-i18n="offline1">Imagine the connection drops just as you need the instructions you read yesterday. You saved the manual, but which of its sixty pages had the answer?</p>
+        <p data-i18n="offline2">Nandi is a private AI assistant you can run on your own computer. I call it “apocalyptic AI” because you prepare it while the network still works. Even an ordinary outage is a good reason to practice.</p>
+        <h3 data-i18n="offline3">Try a short offline rehearsal</h3>
+        <p data-i18n="offline4">While connected, finish setup, download the model and save a manual you know well. Disconnect from the internet and restart Nandi. Paste a passage and ask, “Which step comes first? Quote the line that tells you.” Compare the answer with the original.</p>
+        <p data-i18n="offline5">Try turning your notes into a checklist, translating a paragraph or drafting a message to send later. Keep the source files handy. Nandi can make mistakes, and offline it cannot fetch a missing page or check the latest news.</p>
+      </section>
+
+      <details class="callout" id="telegram-help">
+        <summary style="cursor:pointer" data-i18n="helpTitle">Book of Evil · Telegram help</summary>
+        <p data-i18n="helpInfo">If the next chapter is unavailable, message the author privately from your phone when connected. After payment verification, use the same chat to request the Nandi password. It is separate from your Book Key.</p>
+        <p data-i18n="helpPaid">Already paid? Don’t pay again. Reopen the invoice in the same browser when service returns, or restore access with your Book Key if issued. A wallet receipt alone cannot identify the reader. Keep your key private.</p>
+        <p id="telegram-pending" data-i18n="helpPending">Planned channel · Private messaging isn’t set up yet.</p>
+        <p id="telegram-action" hidden><a rel="noreferrer" target="_blank" data-i18n="helpLink">Message the author privately</a></p>
+      </details>
+
       <section class="chapter" id="nandi">
         <span class="chapter-number" data-i18n="chapter8">Chapter 08</span>
         <h2 data-i18n="nandiHeading">Apocalyptic AI</h2>
@@ -641,6 +659,14 @@ basicswap-prepare --help</code></pre>
   </dialog>
   <script>
     const progress = document.getElementById("progress");
+    const telegramPrivateUrl = "";
+    if (/^https:\/\/t\.me\/(?:m\/|contact\/)?[\w-]+$/.test(telegramPrivateUrl)) {
+      const action = document.getElementById("telegram-action");
+      action.querySelector("a").href = telegramPrivateUrl;
+      action.hidden = false;
+      document.getElementById("telegram-pending").hidden = true;
+    }
+
     const englishText = new Map();
     const bengaliText = {
       topNote: "গোপনীয়তা · যোগাযোগ · ডিজিটাল সম্পদ",
@@ -690,6 +716,18 @@ basicswap-prepare --help</code></pre>
       chatHeading: "পাবলিক চ্যাট ও নিরাপদ ব্যক্তিগত যোগাযোগ",
       pgpHeading: "পিজিপি এনক্রিপশন ও নিরাপদ পরিচয় যাচাই",
       basicswapHeading: "উইন্ডোজে নেটিভভাবে বেসিকসোয়াপ ডেক্স ইনস্টল",
+      offline0: "ইন্টারনেট বন্ধ থাকলে নন্দী",
+      offline1: "ধরুন, গতকাল পড়া নির্দেশিকাটি আজ আবার দরকার। ঠিক তখনই ইন্টারনেট চলে গেল। নির্দেশিকাটি সেভ করে রেখেছেন, কিন্তু ষাট পাতার মধ্যে কোন পাতায় উত্তরটা ছিল?",
+      offline2: "নন্দী আপনার নিজের কম্পিউটারে চালানোর মতো ব্যক্তিগত এআই সহকারী। একে আমি বলি “অ্যাপোক্যালিপটিক এআই”। কারণ নেট থাকতে থাকতেই এর প্রস্তুতি নিতে হয়। অনুশীলনের জন্য সাধারণ ইন্টারনেট বিভ্রাটই যথেষ্ট।",
+      offline3: "একবার অফলাইনে চেষ্টা করে দেখুন",
+      offline4: "ইন্টারনেট থাকতেই সেটআপ শেষ করুন, মডেল ডাউনলোড করুন আর পরিচিত একটি নির্দেশিকা সেভ করে রাখুন। ইন্টারনেট সংযোগ বিচ্ছিন্ন করে নন্দী আবার চালু করুন। নির্দেশিকার কিছুটা অংশ পেস্ট করে জিজ্ঞেস করুন, “কোন কাজটি আগে করব? যে লাইন থেকে বুঝলে, সেটি হুবহু দেখাও।” মূল লেখার সঙ্গে উত্তর মিলিয়ে নিন।",
+      offline5: "নিজের নোট থেকে কাজের তালিকা বানিয়ে দেখুন। কোনো অনুচ্ছেদ অনুবাদ করুন বা পরে পাঠানোর জন্য বার্তার খসড়া লিখুন। মূল ফাইলগুলো হাতের কাছে রাখুন। নন্দী ভুল করতে পারে। অফলাইনে হারানো পাতা ইন্টারনেট থেকে এনে দিতে বা সর্বশেষ খবর যাচাই করতে পারবে না।",
+      helpTitle: "Book of Evil · টেলিগ্রামে সহায়তা",
+      helpInfo: "পরের অধ্যায় খুলতে না পারলে ফোনে ইন্টারনেট সংযোগ পেলেই লেখককে ব্যক্তিগত বার্তা দিন। পেমেন্ট যাচাই হলে একই চ্যাটে নন্দীর পাসওয়ার্ড চান। এটি আপনার বুক কী থেকে আলাদা।",
+      helpPaid: "পেমেন্ট করে থাকলে আবার টাকা দেবেন না। সেবা চালু হলে একই ব্রাউজারে আগের ইনভয়েস খুলুন অথবা বুক কী পেয়ে থাকলে সেটি দিয়ে প্রবেশাধিকার ফিরিয়ে নিন। শুধু ওয়ালেটের রসিদ দেখে পাঠককে শনাক্ত করা যায় না। বুক কী গোপন রাখুন।",
+      helpPending: "চ্যানেলটি পরিকল্পনাধীন। ব্যক্তিগত বার্তা পাঠানোর ব্যবস্থা এখনো চালু হয়নি।",
+      helpLink: "লেখককে ব্যক্তিগত বার্তা দিন",
+      navOffline: "বিনামূল্যে · নন্দীর পরিচয়",
       navNandi: "০৮ · অ্যাপোক্যালিপটিক এআই",
       chapter8: "অধ্যায় ০৮",
       nandiHeading: "অ্যাপোক্যালিপটিক এআই",

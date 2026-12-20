@@ -17,9 +17,10 @@
 8. [Chapter 5: PGP Encryption and Secure Authentication](#chapter-5-pgp-encryption-and-secure-authentication)
 9. [Chapter 6: BasicSwap on Native Windows](#chapter-6-installing-basicswap-dex-natively-on-windows)
 10. [Chapter 7: Using BasicSwap for Wallets and Atomic Swaps](#chapter-7-using-basicswap-for-wallets-and-atomic-swaps)
-11. [Chapter 8: Apocalyptic AI](#chapter-8-apocalyptic-ai)
-12. [A Personal Security Routine](#a-personal-security-routine)
-13. [Glossary](#glossary)
+11. [Free · Meet Nandi](#nandi-when-the-internet-goes-dark)
+12. [Chapter 8: Apocalyptic AI](#chapter-8-apocalyptic-ai)
+13. [A Personal Security Routine](#a-personal-security-routine)
+14. [Glossary](#glossary)
 
 ## Introduction
 
@@ -569,6 +570,18 @@ An LTC-to-XMR atomic swap was **not tested**. Offer discovery and wallet transfe
 ### 7.15 Conclusion
 
 The experiment demonstrated that the local BasicSwap wallet received, held, and sent Litecoin, and that an activated messaging network discovered offers. The return deposit had only been detected and was still processing in the recorded result. The next unverified stage is a complete Litecoin-to-Monero atomic swap, including its transaction lifecycle, costs, confirmation requirements, and recovery mechanisms.
+
+## Nandi when the internet goes dark
+
+Imagine the connection drops just as you need the instructions you read yesterday. You saved the manual, but which of its sixty pages had the answer?
+
+Nandi is a private AI assistant you can run on your own computer. I call it “apocalyptic AI” because you prepare it while the network still works. Even an ordinary outage is a good reason to practice.
+
+### Try a short offline rehearsal
+
+While connected, finish setup, download the model and save a manual you know well. Disconnect from the internet and restart Nandi. Paste a passage and ask, “Which step comes first? Quote the line that tells you.” Compare the answer with the original.
+
+Try turning your notes into a checklist, translating a paragraph or drafting a message to send later. Keep the source files handy. Nandi can make mistakes, and offline it cannot fetch a missing page or check the latest news.
 
 ## Chapter 8: Apocalyptic AI
 
